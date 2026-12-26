@@ -59,6 +59,7 @@ def prepare_kernel_bundle(
     indian_samples: int,
     epochs: int,
     max_steps: int,
+    eval_samples: int = 20,
     slug: str | None = None,
     is_private: bool = True,
 ) -> Path:
@@ -74,14 +75,10 @@ def prepare_kernel_bundle(
             joined = joined.replace('MODEL_TIER = "e4b"', f'MODEL_TIER = "{tier}"')
             joined = joined.replace("EPOCHS = 2", f"EPOCHS = {epochs}")
             joined = joined.replace("MAX_STEPS = -1", f"MAX_STEPS = {max_steps}")
+            joined = joined.replace("EVAL_MAX_SAMPLES = 30", f"EVAL_MAX_SAMPLES = {eval_samples}")
             joined = joined.replace(
                 "--n5k-samples 1500 --indian-samples 1500",
                 f"--n5k-samples {n5k_samples} --indian-samples {indian_samples}",
-            )
-            # Save final artifacts into /kaggle/working/outputs so `kaggle kernels output` downloads them
-            joined = joined.replace(
-                'OUTPUT_DIR = Path(f"checkpoints/gemma4_{MODEL_TIER}_indian_public_v1")',
-                'OUTPUT_DIR = Path(f"/kaggle/working/gemma4_{MODEL_TIER}_indian_public_v1") if Path("/kaggle/working").exists() else Path(f"checkpoints/gemma4_{MODEL_TIER}_indian_public_v1")',
             )
             cell["source"] = [line + "\n" for line in joined.splitlines()[:-1]] + [joined.splitlines()[-1]]
             break
@@ -118,6 +115,7 @@ def main() -> None:
     parser.add_argument("--indian-samples", type=int, default=1500, help="Public Indian food samples to mix")
     parser.add_argument("--epochs", type=int, default=2, help="Epochs to train")
     parser.add_argument("--max-steps", type=int, default=-1, help="Cap max steps (e.g., 60 for fast smoke test)")
+    parser.add_argument("--eval-samples", type=int, default=25, help="Held-out val meals benchmarked before & after")
     parser.add_argument("--staging-dir", type=Path, default=Path("/tmp/nutri_edge_kaggle_kernel"), help="Staging dir")
     parser.add_argument("--public", action="store_true", help="Make the Kaggle kernel public instead of private")
     parser.add_argument("--push", action="store_true", help="Run `kaggle kernels push` immediately after staging")
@@ -141,6 +139,7 @@ def main() -> None:
         indian_samples=args.indian_samples,
         epochs=args.epochs,
         max_steps=args.max_steps,
+        eval_samples=args.eval_samples,
         slug=args.slug,
         is_private=not args.public,
     )
