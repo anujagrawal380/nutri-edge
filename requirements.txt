@@ -1,0 +1,16 @@
+# Core local data prep, nutrition DB, and evaluation (CPU)
+pillow>=10.0.0
+
+# GPU fine-tuning (install on Kaggle / Colab / CUDA VM)
+# unsloth
+# transformers>=5.10.1
+# trl>=0.16.0
+# peft>=0.19.0
+# datasets>=3.0.0
+# accelerate>=1.0.0
+# bitsandbytes>=0.45.0
+
+# Mobile export (install on high-RAM Linux VM for LiteRT-LM export)
+# litert-torch
+# ai-edge-quantizer
+# litert-lm
