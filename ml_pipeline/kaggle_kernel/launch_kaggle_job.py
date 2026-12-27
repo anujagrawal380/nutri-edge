@@ -86,7 +86,7 @@ def prepare_kernel_bundle(
     nb_filename = f"nutri_edge_gemma4_{tier}_train.ipynb"
     (staging_dir / nb_filename).write_text(json.dumps(nb, indent=1), encoding="utf-8")
 
-    kernel_slug = slug or f"nutri-edge-gemma4-{tier}-finetune"
+    kernel_slug = slug or f"nutriedge-gemma-4-{tier}-fine-tune"
     metadata = {
         "id": f"{username}/{kernel_slug}",
         "title": f"NutriEdge Gemma 4 {tier.upper()} Fine-Tune",

@@ -137,6 +137,7 @@ def train(args: argparse.Namespace) -> None:
         model_name,
         load_in_4bit=not args.full_16bit_lora,
         use_gradient_checkpointing="unsloth",
+        device_map={"": 0},
     )
 
     model = FastVisionModel.get_peft_model(
