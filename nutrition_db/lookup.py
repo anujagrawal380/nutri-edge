@@ -132,34 +132,49 @@ class IndianNutritionLookup:
                 return row, "fts5_core"
         return None
 
+    @staticmethod
+    def _parse_positive_float(value: Any) -> float | None:
+        if value is None or isinstance(value, bool):
+            return None
+        if isinstance(value, (int, float)):
+            return float(value) if float(value) > 0 else None
+        if isinstance(value, str):
+            m = re.search(r"-?\d+(?:\.\d+)?", value)
+            if m:
+                val = float(m.group(0))
+                return val if val > 0 else None
+        return None
+
     def calculate_item(
         self,
         name: str,
-        grams: float | None = None,
-        prep_style: str | None = None,
-        unit_count: float | None = None,
+        grams: Any = None,
+        prep_style: Any = None,
+        unit_count: Any = None,
     ) -> NutritionMatch | None:
         resolved = self.resolve_food(name)
         if not resolved:
             return None
         food, matched_by = resolved
 
-        if grams is None or grams <= 0:
-            grams = float(food["default_unit_grams"]) * float(unit_count or 1.0)
-        grams = max(0.0, float(grams))
+        parsed_grams = self._parse_positive_float(grams)
+        parsed_count = self._parse_positive_float(unit_count)
+        if parsed_grams is None:
+            parsed_grams = float(food["default_unit_grams"]) * (parsed_count or 1.0)
+        parsed_grams = max(0.0, parsed_grams)
 
-        effective_prep = prep_style or food["default_prep"]
+        effective_prep = str(prep_style).strip() if isinstance(prep_style, str) and prep_style.strip() else food["default_prep"]
         delta_kcal, delta_fat = self._get_prep_modifier(effective_prep, food["default_prep"])
 
         kcal_100 = max(10.0, float(food["kcal_per_100g"]) + delta_kcal)
         fat_100 = max(0.0, float(food["fat_g_per_100g"]) + delta_fat)
-        factor = grams / 100.0
+        factor = parsed_grams / 100.0
 
         return NutritionMatch(
             canonical_name=food["canonical_name"],
             display_name=food["display_name"],
             matched_by=matched_by,
-            grams=round(grams, 1),
+            grams=round(parsed_grams, 1),
             prep_style=effective_prep,
             kcal=round(kcal_100 * factor, 1),
             protein_g=round(float(food["protein_g_per_100g"]) * factor, 1),
@@ -174,7 +189,13 @@ class IndianNutritionLookup:
         unmatched: list[str] = []
         totals = {"grams": 0.0, "kcal": 0.0, "protein_g": 0.0, "carbs_g": 0.0, "fat_g": 0.0, "fiber_g": 0.0}
 
-        for item in prediction.get("items", []):
+        raw_items = prediction.get("items", [])
+        if not isinstance(raw_items, list):
+            raw_items = []
+
+        for item in raw_items:
+            if not isinstance(item, dict):
+                continue
             query = item.get("canonical_name") or item.get("display_name") or item.get("name", "")
             result = self.calculate_item(
                 name=str(query),

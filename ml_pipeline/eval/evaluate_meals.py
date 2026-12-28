@@ -29,7 +29,10 @@ from nutrition_db.lookup import IndianNutritionLookup  # noqa: E402
 
 def _canonical_item_set(meal: dict[str, Any], db: IndianNutritionLookup) -> set[str]:
     names: set[str] = set()
-    for item in meal.get("items", []):
+    raw_items = meal.get("items", [])
+    if not isinstance(raw_items, list):
+        return names
+    for item in raw_items:
         if not isinstance(item, dict):
             continue
         raw = str(item.get("canonical_name") or item.get("display_name") or item.get("name") or "")
@@ -42,12 +45,15 @@ def _canonical_item_set(meal: dict[str, Any], db: IndianNutritionLookup) -> set[
 
 def _raw_total_grams(meal: dict[str, Any]) -> float:
     total = 0.0
-    for item in meal.get("items", []):
+    raw_items = meal.get("items", [])
+    if not isinstance(raw_items, list):
+        return 0.0
+    for item in raw_items:
         if not isinstance(item, dict):
             continue
-        val = item.get("estimated_grams")
-        if isinstance(val, (int, float)) and val > 0:
-            total += float(val)
+        val = IndianNutritionLookup._parse_positive_float(item.get("estimated_grams"))
+        if val is not None:
+            total += val
     return round(total, 1)
 
 

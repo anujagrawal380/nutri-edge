@@ -58,6 +58,16 @@ class TestIndianFoodSLMPipeline(unittest.TestCase):
             assert low_oil is not None and oily is not None
             self.assertGreater(oily.kcal, low_oil.kcal + 80)
 
+            # Defensive coercion for zero-shot stringified grams (e.g. "150g", "unknown")
+            str_grams = db.calculate_item("idli", grams="90g", unit_count="2")
+            self.assertIsNotNone(str_grams)
+            assert str_grams is not None
+            self.assertAlmostEqual(str_grams.grams, 90.0)
+            bad_grams = db.calculate_item("idli", grams="approx", unit_count="2")
+            self.assertIsNotNone(bad_grams)
+            assert bad_grams is not None
+            self.assertAlmostEqual(bad_grams.grams, 90.0)
+
     def test_gemma4_conversation_image_before_text_and_json_parser(self) -> None:
         target = {
             "vessel": "steel_thali_28cm",
