@@ -156,6 +156,36 @@ class TestIndianFoodSLMPipeline(unittest.TestCase):
         self.assertEqual(ind_rec["target"]["items"][0]["canonical_name"], "masala_dosa")
         self.assertEqual(validate_meal_json(ind_rec["target"]), [])
 
+        # Test slice evaluation with an unseen Western Nutrition5k dish (not in indian_nutrition.db)
+        mixed_gt = self.tmp_dir / "mixed_gt.jsonl"
+        mixed_pred = self.tmp_dir / "mixed_pred.jsonl"
+        mixed_gt.write_text(
+            json.dumps({
+                "id": "n5k_999",
+                "target": {"vessel": "plate", "items": [{"canonical_name": "steamed_broccoli", "estimated_grams": 100}]},
+            }) + "\n" +
+            json.dumps({
+                "id": "ind_999",
+                "target": {"vessel": "plate", "items": [{"canonical_name": "idli", "estimated_grams": 90}]},
+            }) + "\n",
+            encoding="utf-8",
+        )
+        mixed_pred.write_text(
+            json.dumps({
+                "id": "n5k_999",
+                "raw_output": json.dumps({"vessel": "plate", "items": [{"canonical_name": "steamed_broccoli", "estimated_grams": 120}]}),
+            }) + "\n" +
+            json.dumps({
+                "id": "ind_999",
+                "raw_output": json.dumps({"vessel": "plate", "items": [{"canonical_name": "idli", "estimated_grams": 90}]}),
+            }) + "\n",
+            encoding="utf-8",
+        )
+        mixed_report = evaluate_predictions(mixed_gt, mixed_pred, self.db_path)
+        self.assertEqual(mixed_report["slices"]["nutrition5k_weighed"]["gram_mae_g"], 20.0)
+        self.assertEqual(mixed_report["slices"]["indian"]["gram_mae_g"], 0.0)
+        self.assertEqual(mixed_report["kcal_eval_meals"], 1)
+
     def test_notebook_valid_json(self) -> None:
         nb_path = ROOT_DIR / "ml_pipeline/train/kaggle_colab_gemma4_finetune.ipynb"
         nb = json.loads(nb_path.read_text(encoding="utf-8"))

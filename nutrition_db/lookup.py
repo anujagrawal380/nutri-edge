@@ -94,11 +94,13 @@ class IndianNutritionLookup:
         if row:
             return row, "alias"
 
-        # 3. FTS5 full-text match
+        # 3. FTS5 full-text match (strict AND across all tokens so e.g. 'steamed broccoli' never matches 'steamed rice')
+        stop_adjectives = {"steamed", "boiled", "fried", "plain", "grilled", "roasted", "fresh", "raw", "cooked", "home", "style"}
         tokens = [t for t in normalized.replace("_", " ").split() if len(t) > 1]
         if not tokens:
             return None
-        fts_query = " OR ".join(f'"{t}"' for t in tokens)
+
+        and_query = " AND ".join(f'"{t}"' for t in tokens)
         row = self._conn.execute(
             """
             SELECT f.* FROM foods_fts
@@ -107,10 +109,27 @@ class IndianNutritionLookup:
             ORDER BY bm25(foods_fts)
             LIMIT 1
             """,
-            (fts_query,),
+            (and_query,),
         ).fetchone()
         if row:
-            return row, "fts5"
+            return row, "fts5_and"
+
+        # Fallback: match all non-generic noun tokens with AND (never match solely on 'steamed'/'fried')
+        core_tokens = [t for t in tokens if t not in stop_adjectives]
+        if core_tokens and core_tokens != tokens:
+            core_query = " AND ".join(f'"{t}"' for t in core_tokens)
+            row = self._conn.execute(
+                """
+                SELECT f.* FROM foods_fts
+                JOIN foods f ON f.id = foods_fts.rowid
+                WHERE foods_fts MATCH ?
+                ORDER BY bm25(foods_fts)
+                LIMIT 1
+                """,
+                (core_query,),
+            ).fetchone()
+            if row:
+                return row, "fts5_core"
         return None
 
     def calculate_item(
