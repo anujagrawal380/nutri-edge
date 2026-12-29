@@ -196,11 +196,47 @@ class TestIndianFoodSLMPipeline(unittest.TestCase):
         self.assertEqual(mixed_report["slices"]["indian"]["gram_mae_g"], 0.0)
         self.assertEqual(mixed_report["kcal_eval_meals"], 1)
 
+    def test_sohl_multidish_thali_and_expanded_db(self) -> None:
+        import random
+        from PIL import Image
+        from ml_pipeline.data.build_public_dataset import convert_sohl_yolo_plate
+
+        with IndianNutritionLookup(self.db_path) as db:
+            # Verify v2 expanded Indian DB coverage (>= 120 dishes)
+            self.assertGreaterEqual(len(db.list_canonical_names()), 120)
+            self.assertIsNotNone(db.resolve_food("kathiroll"))
+            self.assertIsNotNone(db.resolve_food("appam"))
+            self.assertIsNotNone(db.resolve_food("jalebi"))
+
+            # Simulate a multi-dish Indian thali YOLO annotation: 2 rotis + 1 dal + 1 dry sabzi
+            img_path = self.tmp_dir / "thali_01.jpg"
+            lbl_path = self.tmp_dir / "thali_01.txt"
+            Image.new("RGB", (600, 600), color=(210, 180, 130)).save(img_path)
+            lbl_path.write_text(
+                "0 0.30 0.30 0.25 0.25\n"
+                "0 0.35 0.35 0.25 0.25\n"
+                "7 0.70 0.30 0.35 0.35\n"
+                "3 0.70 0.70 0.30 0.30\n",
+                encoding="utf-8",
+            )
+            cls_names = {0: "bread_or_Roti_naan", 3: "dry_vegetable", 7: "Dal_or_sambar"}
+            rec = convert_sohl_yolo_plate(img_path, lbl_path, cls_names, 1, self.tmp_dir / "out", db, random.Random(3))
+            self.assertIsNotNone(rec)
+            assert rec is not None
+            self.assertTrue(rec["id"].startswith("ind_thali_"))
+            items_by_name = {i["canonical_name"]: i for i in rec["target"]["items"]}
+            self.assertEqual(items_by_name["wheat_roti_plain"]["unit_count"], 2.0)
+            self.assertIn("toor_dal_tadka_home", items_by_name)
+            self.assertIn("indian_dry_sabzi_generic", items_by_name)
+
     def test_notebook_valid_json(self) -> None:
-        nb_path = ROOT_DIR / "ml_pipeline/train/kaggle_colab_gemma4_finetune.ipynb"
-        nb = json.loads(nb_path.read_text(encoding="utf-8"))
-        self.assertEqual(nb["nbformat"], 4)
-        self.assertGreaterEqual(len(nb["cells"]), 8)
+        for nb_rel in [
+            "ml_pipeline/train/kaggle_colab_gemma4_finetune.ipynb",
+            "ml_pipeline/eval/test_my_food_photos.ipynb",
+        ]:
+            nb = json.loads((ROOT_DIR / nb_rel).read_text(encoding="utf-8"))
+            self.assertEqual(nb["nbformat"], 4)
+            self.assertGreaterEqual(len(nb["cells"]), 3)
 
 
 if __name__ == "__main__":

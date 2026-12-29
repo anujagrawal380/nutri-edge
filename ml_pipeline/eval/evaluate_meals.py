@@ -197,11 +197,17 @@ def evaluate_predictions(
         overall = _evaluate_subset(gt_by_id, preds_by_id, db, include_details=True)
 
         indian_gt = {k: v for k, v in gt_by_id.items() if k.startswith("ind_")}
+        indian_thali_gt = {k: v for k, v in gt_by_id.items() if k.startswith("ind_thali_")}
+        indian_single_gt = {k: v for k, v in indian_gt.items() if not k.startswith("ind_thali_")}
         n5k_gt = {k: v for k, v in gt_by_id.items() if k.startswith("n5k_")}
 
         slices: dict[str, Any] = {}
         if indian_gt:
             slices["indian"] = _evaluate_subset(indian_gt, preds_by_id, db, include_details=False)
+        if indian_thali_gt:
+            slices["indian_thali"] = _evaluate_subset(indian_thali_gt, preds_by_id, db, include_details=False)
+        if indian_single_gt and indian_thali_gt:
+            slices["indian_single"] = _evaluate_subset(indian_single_gt, preds_by_id, db, include_details=False)
         if n5k_gt:
             slices["nutrition5k_weighed"] = _evaluate_subset(n5k_gt, preds_by_id, db, include_details=False)
         overall["slices"] = slices

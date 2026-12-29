@@ -194,6 +194,72 @@ SEED_FOODS: list[tuple[Any, ...]] = [
     ("kheer", "Rice Kheer / Payasam", "sweet", "pan_india", 155, 3.8, 24.5, 4.6, 0.4, 1.05, "katori_150ml", 150, "boiled", ["payasam", "seviyan kheer", "phirni"]),
     ("ghee", "Pure Cow / Buffalo Ghee", "dairy", "pan_india", 900, 0.0, 0.0, 100.0, 0.0, 0.91, "tsp", 5, "raw", ["desi ghee", "clarified butter", "butter"]),
     ("mango_pickle", "Indian Mango / Mixed Pickle", "sabzi", "pan_india", 195, 1.8, 14.0, 14.5, 2.8, 1.05, "tbsp", 15, "raw", ["achar", "achaar", "pickle"]),
+
+    # --- Additional Regional Indian Breads & Tiffins (v2 expansion) ---
+    ("appam", "Kerala Appam", "south_indian", "south", 175, 3.2, 35.0, 2.4, 1.2, 0.55, "piece", 60, "tawa_dry", ["palappam", "vellayappam", "hopper"]),
+    ("puttu", "Kerala Puttu (Steamed Rice Cake)", "south_indian", "south", 180, 3.4, 34.5, 3.2, 2.0, 0.68, "piece", 120, "steamed", ["rice puttu", "chiratta puttu", "ragi puttu"]),
+    ("ven_pongal", "Ven / Khara Pongal", "south_indian", "south", 155, 4.4, 22.5, 5.2, 1.8, 0.96, "bowl_250ml", 220, "tempered_oil_or_ghee", ["khara pongal", "ghee pongal", "sweet pongal", "sakkarai pongal"]),
+    ("pesarattu", "Pesarattu (Moong Dal Dosa)", "south_indian", "south", 185, 7.6, 28.0, 4.5, 4.0, 0.62, "piece", 110, "shallow_fried", ["green gram dosa", "moong dosa", "adai"]),
+    ("rava_dosa", "Rava / Suji Dosa", "south_indian", "south", 230, 4.6, 35.0, 8.0, 1.4, 0.52, "piece", 105, "shallow_fried", ["semolina dosa", "onion rava dosa", "set dosa"]),
+    ("methi_thepla", "Gujarati Methi Thepla", "bread", "west", 295, 7.8, 45.0, 9.2, 6.2, 0.62, "piece", 45, "shallow_fried", ["thepla", "gujarati thepla", "dhebra"]),
+    ("missi_roti", "Missi Roti", "bread", "north", 285, 11.2, 47.0, 5.5, 7.8, 0.60, "piece", 55, "tawa_dry", ["besan roti", "makki ki roti", "makke di roti"]),
+    ("kulcha", "Amritsari / Stuffed Kulcha", "bread", "north", 310, 8.2, 48.0, 9.5, 3.0, 0.58, "piece", 110, "tawa_light_ghee", ["amritsari kulcha", "aloo kulcha", "paneer kulcha", "chole kulcha"]),
+    ("litti_chokha", "Litti Chokha", "snack", "east", 245, 7.4, 38.0, 7.0, 5.2, 0.78, "piece", 95, "tawa_light_ghee", ["litti", "bati", "dal baati", "daal baati churma"]),
+    ("sabudana_khichdi", "Sabudana Khichdi", "snack", "west", 215, 2.8, 36.0, 6.8, 1.6, 0.80, "bowl_250ml", 200, "tempered_oil_or_ghee", ["sago khichdi", "tapioca khichdi"]),
+    ("sabudana_vada", "Sabudana Vada", "snack", "west", 310, 3.8, 41.0, 14.5, 2.0, 0.72, "piece", 55, "deep_fried", ["sago vada"]),
+    ("ragi_mudde", "Ragi Mudde / Finger Millet Ball", "rice", "south", 118, 2.8, 25.0, 0.5, 3.4, 1.04, "piece", 160, "boiled", ["ragi ball", "ragi sangati", "ragi roti", "akki roti"]),
+
+    # --- Additional Indian Curries, Dals & Sabzis ---
+    ("chana_dal_home", "Chana Dal Fry (Home)", "dal", "pan_india", 132, 6.8, 17.5, 3.8, 4.4, 1.00, "katori_150ml", 150, "tempered_oil_or_ghee", ["chana dal", "bengal gram dal", "dal palak"]),
+    ("sarson_ka_saag", "Sarson Ka Saag", "sabzi", "north", 115, 3.4, 8.2, 7.8, 3.8, 0.96, "katori_150ml", 150, "tawa_light_ghee", ["saag", "mustard greens curry", "palak saag"]),
+    ("matar_paneer", "Matar Paneer", "sabzi", "north", 175, 7.8, 11.2, 11.2, 2.8, 0.98, "katori_150ml", 150, "home_medium_oil", ["mutter paneer", "peas paneer"]),
+    ("kadai_paneer", "Kadai Paneer", "sabzi", "north", 195, 8.6, 9.2, 13.8, 2.4, 0.92, "katori_150ml", 150, "sauteed_medium_oil", ["kadhai paneer", "paneer do pyaza", "chilli paneer"]),
+    ("shahi_paneer", "Shahi Paneer", "sabzi", "north", 235, 8.0, 11.5, 17.5, 1.6, 1.02, "katori_150ml", 150, "restaurant_creamy", ["paneer pasanda", "paneer lababdar", "paneer makhani"]),
+    ("malai_kofta", "Malai Kofta", "sabzi", "north", 240, 6.5, 15.0, 17.2, 2.0, 0.96, "katori_150ml", 160, "restaurant_creamy", ["kofta", "kofta curry", "lauki kofta", "veg kofta"]),
+    ("dum_aloo", "Kashmiri / Punjabi Dum Aloo", "sabzi", "north", 145, 2.8, 16.5, 7.6, 2.6, 0.95, "katori_150ml", 150, "home_medium_oil", ["jeera aloo", "aloo tamatar", "aloo curry", "aloo methi", "aloo palak"]),
+    ("chana_saag", "Chana / Palak Sabzi", "sabzi", "pan_india", 110, 4.5, 11.0, 5.2, 3.8, 0.90, "katori_150ml", 140, "home_medium_oil", ["palak sabzi", "methi sabzi", "cabbage sabzi", "patta gobhi", "tinda", "torai"]),
+    ("avial", "Kerala Avial", "sabzi", "south", 118, 2.4, 10.5, 7.4, 3.2, 0.94, "katori_150ml", 140, "home_medium_oil", ["aviyal", "kootu", "olan", "erissery"]),
+    ("veg_korma", "Vegetable Kurma / Korma", "sabzi", "south", 155, 3.6, 12.8, 9.8, 2.8, 0.98, "katori_150ml", 150, "restaurant_creamy", ["kurma", "navratan korma", "veg stew", "ishtu"]),
+    ("undhiyu", "Gujarati Undhiyu", "sabzi", "west", 165, 4.2, 16.0, 9.2, 4.5, 0.88, "katori_150ml", 145, "sauteed_medium_oil", ["surti undhiyu", "bharli vangi"]),
+    ("misal_pav", "Misal Pav (with 2 Pav)", "snack", "west", 210, 7.4, 28.0, 7.5, 4.2, 0.88, "plate", 280, "home_medium_oil", ["usal pav", "puneri misal", "kolhapuri misal"]),
+    ("mutton_curry", "Indian Mutton / Lamb Curry", "protein", "pan_india", 210, 17.5, 4.5, 13.5, 0.8, 1.02, "katori_150ml", 160, "home_medium_oil", ["rogan josh", "lamb curry", "gosht", "keema matar", "laal maas"]),
+    ("chicken_65", "Chicken 65 / Fried Chicken Bites", "protein", "south", 245, 19.0, 9.5, 14.5, 0.6, 0.78, "plate", 150, "deep_fried", ["chilli chicken", "chicken pakora", "chicken lollipop"]),
+    ("paneer_tikka", "Tandoori Paneer Tikka", "protein", "north", 220, 13.5, 6.0, 15.8, 1.2, 0.82, "piece", 40, "tawa_dry", ["malai paneer tikka", "soya chaap", "tandoori chaap"]),
+    ("prawn_curry", "Indian Prawn / Shrimp Curry", "protein", "south", 138, 14.8, 4.8, 6.6, 0.8, 0.98, "katori_150ml", 150, "home_medium_oil", ["chingri malai curry", "jhinga masala", "shrimp curry"]),
+
+    # --- Additional Rice Dishes ---
+    ("bisibele_bath", "Bisi Bele Bath", "rice", "south", 148, 4.4, 21.5, 4.8, 3.0, 0.98, "bowl_250ml", 240, "tempered_oil_or_ghee", ["sambar rice", "sambar sadam"]),
+    ("egg_biryani", "Egg Biryani", "rice", "pan_india", 182, 7.6, 23.5, 6.4, 1.4, 0.88, "plate", 290, "home_medium_oil", ["anda biryani", "egg pulao"]),
+    ("indian_fried_rice", "Veg / Egg Fried Rice (Indo-Chinese)", "rice", "pan_india", 180, 4.2, 26.5, 6.2, 1.8, 0.82, "bowl_250ml", 220, "sauteed_medium_oil", ["schezwan fried rice", "veg fried rice", "hakka noodles", "chowmein"]),
+
+    # --- Chaat, Snacks & Street Food ---
+    ("kachori", "Dal / Pyaaz Kachori", "snack", "north", 345, 6.8, 38.0, 18.5, 3.4, 0.68, "piece", 70, "deep_fried", ["khasta kachori", "pyaaz kachori", "raj kachori"]),
+    ("aloo_tikki", "Aloo Tikki / Chaat", "snack", "north", 225, 4.2, 29.0, 10.2, 2.8, 0.78, "piece", 75, "shallow_fried", ["tikki chaat", "ragda pattice", "dahi bhalla", "papdi chaat"]),
+    ("dahi_puri", "Dahi Puri / Sev Puri", "snack", "west", 215, 5.0, 31.0, 8.0, 2.6, 0.65, "plate", 160, "deep_fried", ["sev puri", "bhel puri", "bhel", "dahi chaat"]),
+    ("kathi_roll", "Paneer / Chicken / Egg Kathi Roll", "snack", "east", 245, 9.5, 29.0, 10.0, 2.4, 0.76, "piece", 180, "shallow_fried", ["kathiroll", "frankie", "egg roll", "chicken roll", "paneer roll"]),
+    ("dabeli", "Kutchi Dabeli", "snack", "west", 240, 5.2, 36.0, 8.4, 3.0, 0.65, "piece", 110, "shallow_fried", ["kutchi dabeli"]),
+    ("steamed_momos", "Steamed Veg / Chicken Momos", "snack", "east", 175, 7.2, 26.5, 4.2, 1.8, 0.72, "piece", 30, "steamed", ["momos", "veg momos", "chicken momos", "dimsum"]),
+    ("chole_bhature_combo", "Chole Bhature (Plate)", "snack", "north", 260, 7.2, 34.0, 10.5, 3.8, 0.72, "plate", 320, "deep_fried", ["cholebhature", "chole bhature"]),
+
+    # --- Indian Sweets (Mithai) ---
+    ("jalebi", "Jalebi", "sweet", "pan_india", 365, 3.0, 62.0, 11.8, 0.6, 0.75, "piece", 35, "deep_fried", ["imarti", "kesar jalebi"]),
+    ("rasgulla", "Rasgulla", "sweet", "east", 185, 4.2, 38.0, 1.8, 0.2, 1.08, "piece", 50, "boiled", ["rosogolla", "chamcham"]),
+    ("rasmalai", "Rasmalai", "sweet", "east", 215, 6.2, 28.0, 8.8, 0.3, 1.06, "piece", 65, "boiled", ["ras malai", "rabri"]),
+    ("laddu", "Besan / Motichoor Laddu", "sweet", "pan_india", 420, 7.5, 56.0, 18.5, 2.6, 0.92, "piece", 45, "deep_fried", ["ladoo", "besan laddu", "motichoor laddu", "boondi laddu"]),
+    ("kaju_katli", "Kaju Katli / Barfi", "sweet", "pan_india", 445, 9.2, 52.0, 22.0, 1.8, 1.05, "piece", 20, "boiled", ["barfi", "burfi", "kalakand", "peda", "mysore pak", "sandesh", "modak"]),
+    ("gajar_ka_halwa", "Gajar Ka Halwa", "sweet", "north", 235, 4.2, 31.0, 10.5, 2.0, 1.04, "katori_150ml", 140, "tawa_light_ghee", ["carrot halwa", "suji halwa", "sheera", "moong dal halwa"]),
+
+    # --- Sides, Accompaniments & Beverages ---
+    ("papad", "Roasted / Fried Papad", "snack", "pan_india", 355, 21.0, 56.0, 4.5, 8.0, 0.35, "piece", 15, "tawa_dry", ["papadam", "appalam", "masala papad"]),
+    ("mint_chutney", "Green Mint / Coriander Chutney", "sabzi", "pan_india", 55, 2.0, 8.5, 1.5, 2.8, 1.00, "tbsp", 15, "raw", ["hari chutney", "green chutney", "pudina chutney", "tomato chutney", "tamarind chutney"]),
+    ("filter_coffee", "South Indian Filter Coffee", "beverage", "south", 68, 2.2, 9.2, 2.4, 0.0, 1.02, "cup_200ml", 150, "boiled", ["coffee", "cold coffee", "badam milk"]),
+    ("coconut_water", "Fresh Tender Coconut Water", "beverage", "pan_india", 19, 0.7, 3.7, 0.2, 1.1, 1.01, "glass_250ml", 250, "raw", ["nariyal pani", "nimbu pani", "lemonade", "jaljeera"]),
+
+    # --- Multi-Dish Thali Generic Category Fallbacks (for SOHL YOLO plates) ---
+    ("indian_curry_generic", "Indian Curry / Gravy (Mixed)", "sabzi", "pan_india", 155, 5.2, 11.5, 9.8, 2.4, 0.98, "katori_150ml", 145, "home_medium_oil", ["curry dish", "gravy", "sabzi gravy"]),
+    ("indian_dry_sabzi_generic", "Indian Dry Sabzi (Mixed)", "sabzi", "pan_india", 118, 2.8, 12.2, 6.4, 3.4, 0.82, "katori_150ml", 120, "sauteed_medium_oil", ["dry vegetable", "dry sabzi", "bhaji"]),
+    ("fresh_fruit_bowl", "Fresh Cut Fruit (Mixed)", "snack", "pan_india", 55, 0.8, 13.5, 0.2, 2.2, 0.75, "bowl_250ml", 150, "raw", ["fruits", "fruit salad", "banana", "apple", "mango", "papaya"]),
+    ("indian_soup", "Tomato / Veg Soup", "beverage", "pan_india", 48, 1.4, 7.8, 1.2, 1.4, 1.01, "bowl_250ml", 200, "boiled", ["soup", "tomato soup", "sweet corn soup"]),
 ]
 
 

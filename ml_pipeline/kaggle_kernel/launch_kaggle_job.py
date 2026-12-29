@@ -57,9 +57,10 @@ def prepare_kernel_bundle(
     tier: str,
     n5k_samples: int,
     indian_samples: int,
+    thali_samples: int,
     epochs: int,
     max_steps: int,
-    eval_samples: int = 20,
+    eval_samples: int = 60,
     slug: str | None = None,
     is_private: bool = True,
 ) -> Path:
@@ -75,10 +76,10 @@ def prepare_kernel_bundle(
             joined = joined.replace('MODEL_TIER = "e4b"', f'MODEL_TIER = "{tier}"')
             joined = joined.replace("EPOCHS = 2", f"EPOCHS = {epochs}")
             joined = joined.replace("MAX_STEPS = -1", f"MAX_STEPS = {max_steps}")
-            joined = joined.replace("EVAL_MAX_SAMPLES = 30", f"EVAL_MAX_SAMPLES = {eval_samples}")
+            joined = joined.replace("EVAL_MAX_SAMPLES = 60", f"EVAL_MAX_SAMPLES = {eval_samples}")
             joined = joined.replace(
-                "--n5k-samples 1500 --indian-samples 1500",
-                f"--n5k-samples {n5k_samples} --indian-samples {indian_samples}",
+                "--n5k-samples 700 --indian-samples 2000 --thali-samples 400",
+                f"--n5k-samples {n5k_samples} --indian-samples {indian_samples} --thali-samples {thali_samples}",
             )
             cell["source"] = [line + "\n" for line in joined.splitlines()[:-1]] + [joined.splitlines()[-1]]
             break
@@ -111,11 +112,12 @@ def main() -> None:
     parser.add_argument("--tier", choices=["e4b", "e2b"], default="e4b", help="Model tier to train")
     parser.add_argument("--username", type=str, default=None, help="Kaggle username (auto-detected if omitted)")
     parser.add_argument("--slug", type=str, default=None, help="Optional Kaggle kernel slug")
-    parser.add_argument("--n5k-samples", type=int, default=1500, help="Nutrition5k samples to mix")
-    parser.add_argument("--indian-samples", type=int, default=1500, help="Public Indian food samples to mix")
+    parser.add_argument("--n5k-samples", type=int, default=700, help="Nutrition5k weighed anchor samples")
+    parser.add_argument("--indian-samples", type=int, default=2000, help="Single-dish Indian food samples")
+    parser.add_argument("--thali-samples", type=int, default=400, help="Multi-dish Indian thali samples (SOHL)")
     parser.add_argument("--epochs", type=int, default=2, help="Epochs to train")
-    parser.add_argument("--max-steps", type=int, default=-1, help="Cap max steps (e.g., 60 for fast smoke test)")
-    parser.add_argument("--eval-samples", type=int, default=25, help="Held-out val meals benchmarked before & after")
+    parser.add_argument("--max-steps", type=int, default=-1, help="Cap max steps (e.g., 800 for ~4h Kaggle run)")
+    parser.add_argument("--eval-samples", type=int, default=60, help="Held-out val meals benchmarked before & after")
     parser.add_argument("--staging-dir", type=Path, default=Path("/tmp/nutri_edge_kaggle_kernel"), help="Staging dir")
     parser.add_argument("--public", action="store_true", help="Make the Kaggle kernel public instead of private")
     parser.add_argument("--push", action="store_true", help="Run `kaggle kernels push` immediately after staging")
@@ -137,6 +139,7 @@ def main() -> None:
         tier=args.tier,
         n5k_samples=args.n5k_samples,
         indian_samples=args.indian_samples,
+        thali_samples=args.thali_samples,
         epochs=args.epochs,
         max_steps=args.max_steps,
         eval_samples=args.eval_samples,
